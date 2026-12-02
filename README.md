@@ -1,46 +1,27 @@
-# EIT-WRISTBAND
-EIT Wristband – Output Ideas & References
+# EIT Wristband — Output Ideas & Research References
 
-Wristband Related Research Papers
+## Wristband-Related Research Papers
+* **Tomo (CMU — Zhang & Harrison, 2015):** [Tomo: Wearable, Low-Cost, Electrical Impedance Tomography for Hand Gesture Recognition](https://chrisharrison.net/projects/tomo/tomo.pdf)
+  * Foundational 8-electrode EIT wristband paper. Achieved 97% accuracy on gross hand gestures and 87% on thumb-to-finger pinches, while highlighting how camera/OpenCV systems suffer from line-of-sight and compute limits.
+* **EITWatch (2026):** [EITWatch: Smartwatch-Integrated Planar Electrical Impedance Tomography](https://arxiv.org/html/2608.29415v2)
+  * Recent 8-electrode wrist EIT study hitting 91.4%–92.5% accuracy across 6 macro-gestures and 90.1%–91.5% across 5 micro-gestures + relax.
 
-Tomo (CMU – Zhang & Harrison): Tomo Paper (PDF)
+---
 
-The main 8-electrode EIT wristband paper. It gets around 97% accuracy on big hand gestures and 87% on finger pinches. It also points out why camera-based (OpenCV) tracking fails when there is bad lighting or no clear line of sight.
+## Output Ideas
 
-EITWatch (Sept 2026): arXiv:2608.29415
+### 1. Camera-Free Air Instrument (BLE MIDI)
+Instead of using a webcam and OpenCV to track hand movements in the air (which breaks in bad lighting and requires staying in front of a camera), the wristband turns your hand into a wireless musical instrument using the ESP32-S3's built-in Bluetooth.
+* **How it works:** Each finger pinch triggers a different note or chord on a laptop synth (Ableton, FL Studio, GarageBand, or a browser synth), and bending your wrist or clenching harder changes the pitch or sound effect in real time.
+* **Why it's great:** Needs zero extra hardware and works anywhere—even in the dark or under a desk.
+* **References:**
+  * ESP32 BLE MIDI Library: https://github.com/max22-/ESP32-BLE-MIDI
+  * Wearable ESP32 MIDI Instrument Reference: https://github.com/araa47/esp32_midi_over_ble
 
-A recent 8-electrode wrist EIT study that gets over 90% accuracy on both big hand gestures (6 classes) and small finger gestures (5 classes + relax).
-
-Output Ideas
-
-1. Camera-Free Air Instrument (BLE MIDI)
-
-Instead of using a webcam and OpenCV to track hands for playing virtual instruments, we use the wristband directly. Because it works through the wrist, it doesn't care about bad lighting or being in front of a camera.
-
-How it works: The ESP32-S3 acts as a wireless Bluetooth MIDI controller connected to a laptop running any music app (like Ableton, FL Studio, or a free browser synth).
-
-Controls: Different finger pinches play different notes or chords, and bending your wrist or clenching harder changes the pitch or volume.
-
-Why it's good: Needs zero extra hardware, works reliably, and is super fun for people to try out.
-
-References:
-
-max22-/ESP32-BLE-MIDI (GitHub) – Main library to make the ESP32-S3 work as a Bluetooth MIDI device.
-
-araa47/esp32_midi_over_ble (GitHub) – Example of a wearable ESP32 instrument streaming gestures over Bluetooth.
-
-2. Hand-Controlled Laser Balloon Shooter (Pan-Tilt Gimbal)
-
-A physical 2-axis laser turret that you aim and fire just by moving your hand.
-
-How it works: The wristband's ESP32-S3 sends commands wirelessly (using ESP-NOW for very low delay) to a second ESP32 mounted on a small 2-servo pan-tilt stand holding a laser.
-
-Controls: Bending your wrist up/down aims the pitch, side gestures aim left/right, and an index pinch fires the laser.
-
-Safety Note: Popping dark balloons needs a high-power laser (200 mW–500 mW+), so we must use proper laser safety goggles and a matte-black backstop. For safe indoor demos, we can swap in a standard 5 mW laser and shoot at light-sensor (LDR) targets instead.
-
-References:
-
-Arduino Laser Turret (Instructables) – Shows how to wire a 2-servo turret, switch the laser safely with a transistor, and power the servos properly.
-
-Arduino Pan Tilt Controlled (Instructables) – Simple 2-servo bracket setup and angle control code
+### 2. Hand-Controlled Laser Balloon Shooter (Pan-Tilt Gimbal)
+A 2-axis servo turret holding a laser pointer, controlled wirelessly by your hand gestures over ESP-NOW (fast, low-latency ESP32-to-ESP32 communication).
+* **How it works:** Bending your wrist up/down aims the laser vertically, left/right gestures aim horizontally, and an index pinch fires the laser to pop balloons (or hit light-sensor targets for an indoor-safe demo).
+* **Safety note:** Popping balloons requires a higher-power laser (200 mW+), so wavelength-matched laser safety goggles and a matte-black backstop are mandatory. For an indoor expo without goggles, a standard 5 mW laser + photoresistor target gallery works with the exact same hardware.
+* **References:**
+  * Laser Turret & Transistor Switching Guide: https://www.instructables.com/Arduino-Laser-Turret/
+  * Basic 2-Servo Pan-Tilt Setup: https://www.instructables.com/Arduino-Pan-Tilt-Controlled/
