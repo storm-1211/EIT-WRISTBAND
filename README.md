@@ -30,7 +30,6 @@ A LED grid  wired to a second ESP32 that receives hand gestures wirelessly from 
 * **How it works:**
   * **Arcade Mode (Pong / Snake):** Bending your wrist up/down moves the paddle or steers the snake, an index pinch starts or pauses, and a fist resets the game. (Stretch goal: map continuous grip force to smooth paddle position.)
   * **Visualizer Mode:** When playing notes on the BLE MIDI Air Instrument, the wristband also sends packets to the LED matrix to trigger reactive color waves and equalizer bars for each finger pinch.
-* **Hardware basics:** 16×16 WS2812B LED matrix, a spare ESP32 receiver, a dedicated 5V (5A+) power supply (kept at ~30–40% brightness for safety), a 1000 µF capacitor across power, a 330–470 Ω resistor on the data pin, and a sheet of frosted acrylic/tracing paper in front as a diffuser.
 * **Why it's great:** Zero mechanical risk (no servos to jitter or break), super visible from across a room, and immediately proves low-latency gesture tracking.
 * **References:**
   * FastLED Library for ESP32: https://github.com/FastLED/FastLED
